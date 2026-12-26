@@ -1,0 +1,15 @@
+# 重型二进制与美术资源（留在本地）
+Resource/*.brf
+Textures/*.dds
+Textures/*.png
+Sounds/*
+Music/*
+*.bak*
+
+# Python 与临时文件
+__pycache__/
+*.pyc
+.DS_Store
+Resource/*
+Textures/*
+SceneObj/*.sco

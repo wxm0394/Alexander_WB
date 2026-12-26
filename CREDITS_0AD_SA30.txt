@@ -1,0 +1,4 @@
+Derived 3D assets and textures in this directory originate from 0 A.D. (Empires Ascendant).
+Original Author: Wildfire Games (http://www.wildfiregames.com/)
+License: Creative Commons Attribution-ShareAlike 3.0 (http://creativecommons.org/licenses/by-sa/3.0/)
+Notice: Keep all derived BRF/DDS packages physically isolated under CC BY-SA 3.0.
