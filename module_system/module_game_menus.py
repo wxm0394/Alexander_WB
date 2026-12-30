@@ -45,7 +45,27 @@ game_menus = [
        [(jump_to_menu, "mnu_start_game_1"),
         ]
        ),
-                                                                                                # === CHARIOT SYSTEM BEGIN ===_START
+                                                                                                                                                                                                      # === ALEX SKIRMISH BEGIN ===_START
+      ("enter_alex_skirmish",[],"[Test] Macedon vs. Persia Granicus Skirmish (16 vs 16)",
+       [
+         (assign, "$g_alex_skirmish_from_start", 1),
+         (set_jump_mission, "mt_alex_skirmish"),
+         (modify_visitors_at_site, "scn_alex_granicus_field"),
+         (reset_visitors),
+         (set_visitor, 0, "trp_player"),
+         (set_visitors, 1, "trp_mace_levy", 4),
+         (set_visitors, 2, "trp_mace_phalangite", 5),
+         (set_visitors, 3, "trp_mace_hypaspist", 4),
+         (set_visitors, 5, "trp_mace_companion_cav", 3),
+         (set_visitors, 16, "trp_pers_sparabara", 4),
+         (set_visitors, 17, "trp_pers_archer", 4),
+         (set_visitors, 18, "trp_pers_immortal", 4),
+         (set_visitors, 19, "trp_pers_cavalry", 4),
+         (jump_to_scene, "scn_alex_granicus_field"),
+         (change_screen_mission),
+       ]),
+# === ALEX SKIRMISH END ===_START
+                              # === CHARIOT SYSTEM BEGIN ===_START
       ("enter_chariot_test",[],"[Test] Chariot Proving Grounds & Hippodrome Race",
        [(jump_to_menu, "mnu_chariot_proving_grounds")]),
 # === CHARIOT SYSTEM END ===_START
@@ -3017,7 +3037,27 @@ game_menus = [
         (change_screen_mission),
         ]
        ),
-                                                                                                # === CHARIOT SYSTEM BEGIN ===_CAMP
+                                                                                                                                                                                                      # === ALEX SKIRMISH BEGIN ===_CAMP
+      ("camp_alex_skirmish",[],"[Test] Macedon vs. Persia Granicus Skirmish (16 vs 16)",
+       [
+         (assign, "$g_alex_skirmish_from_start", 0),
+         (set_jump_mission, "mt_alex_skirmish"),
+         (modify_visitors_at_site, "scn_alex_granicus_field"),
+         (reset_visitors),
+         (set_visitor, 0, "trp_player"),
+         (set_visitors, 1, "trp_mace_levy", 4),
+         (set_visitors, 2, "trp_mace_phalangite", 5),
+         (set_visitors, 3, "trp_mace_hypaspist", 4),
+         (set_visitors, 5, "trp_mace_companion_cav", 3),
+         (set_visitors, 16, "trp_pers_sparabara", 4),
+         (set_visitors, 17, "trp_pers_archer", 4),
+         (set_visitors, 18, "trp_pers_immortal", 4),
+         (set_visitors, 19, "trp_pers_cavalry", 4),
+         (jump_to_scene, "scn_alex_granicus_field"),
+         (change_screen_mission),
+       ]),
+# === ALEX SKIRMISH END ===_CAMP
+                              # === CHARIOT SYSTEM BEGIN ===_CAMP
       ("camp_chariot_test",[],"[Test] Chariot Proving Grounds & Hippodrome Race",
        [(jump_to_menu, "mnu_chariot_proving_grounds")]),
 # === CHARIOT SYSTEM END ===_CAMP
@@ -14525,7 +14565,119 @@ game_menus = [
   
 
   
- # === CHARIOT SYSTEM BEGIN ===_MENUS
+ 
+# === ALEX VERTICAL SLICE MENUS BEGIN ===
+  ("alex_pella", 0,
+   "You arrive at Pella, royal capital of Macedon. White marble porticoes, phalanx barracks, and triremes at the harbor lie before you.",
+   "none",
+   [
+     (store_troop_gold, reg1, "trp_player"),
+     (party_get_free_companions_capacity, reg2, "p_main_party"),
+   ],
+   [
+     ("pella_walk", [], "Take a walk through Pella Royal City",
+      [
+        (set_jump_mission, "mt_alex_pella_visit"),
+        (modify_visitors_at_site, "scn_alex_pella_center"),
+        (reset_visitors),
+        (set_visitor, 0, "trp_player"),
+        (set_visitor, 1, "trp_mace_hypaspist"),
+        (set_visitor, 2, "trp_mace_hypaspist"),
+        (set_visitor, 3, "trp_mace_phalangite"),
+        (set_visitor, 4, "trp_mace_phalangite"),
+        (set_visitor, 5, "trp_mace_levy"),
+        (set_visitor, 6, "trp_mace_levy"),
+        (set_visitor, 7, "trp_mace_levy"),
+        (set_visitor, 8, "trp_mace_levy"),
+        (set_visitor, 9, "trp_alex_pella_armorer"),
+        (set_visitor, 10, "trp_mace_companion_cav"),
+        (set_visitor, 11, "trp_mace_levy"),
+        (set_visitor, 12, "trp_alex_pella_elder"),
+        (jump_to_scene, "scn_alex_pella_center"),
+        (change_screen_mission),
+      ]),
+     ("pella_recruit_levy",
+      [(store_troop_gold, ":g", "trp_player"), (ge, ":g", 30), (party_get_free_companions_capacity, ":cap", "p_main_party"), (ge, ":cap", 3)],
+      "Recruit 3 Macedonian Levy Skirmishers (30 denars)",
+      [
+        (troop_remove_gold, "trp_player", 30),
+        (party_add_members, "p_main_party", "trp_mace_levy", 3),
+        (display_message, "@Recruited 3 Macedonian Levy Skirmishers."),
+      ]),
+     ("pella_recruit_phalangite",
+      [(store_troop_gold, ":g", "trp_player"), (ge, ":g", 80), (party_get_free_companions_capacity, ":cap", "p_main_party"), (ge, ":cap", 2)],
+      "Recruit 2 Macedonian Phalangites (80 denars)",
+      [
+        (troop_remove_gold, "trp_player", 80),
+        (party_add_members, "p_main_party", "trp_mace_phalangite", 2),
+        (display_message, "@Recruited 2 Macedonian Phalangites."),
+      ]),
+     ("pella_armory_trade", [], "Visit Pella Royal Armory (Buy New Gear)",
+      [
+        (change_screen_trade, "trp_alex_pella_armorer"),
+      ]),
+     ("pella_armory_chest", [], "Inspect Royal Armory Chest (Free Equip)",
+      [
+        (change_screen_loot, "trp_zendar_chest"),
+      ]),
+     ("pella_leave", [], "Leave Pella", [(change_screen_return)]),
+   ]),
+
+  ("alex_edessa", 0,
+   "You reach the Macedonian farming village of Edessa along the road east of Pella.",
+   "none",
+   [],
+   [
+     ("edessa_recruit_levy",
+      [(store_troop_gold, ":g", "trp_player"), (ge, ":g", 25), (party_get_free_companions_capacity, ":cap", "p_main_party"), (ge, ":cap", 4)],
+      "Recruit 4 Macedonian Levy Skirmishers (25 denars)",
+      [
+        (troop_remove_gold, "trp_player", 25),
+        (party_add_members, "p_main_party", "trp_mace_levy", 4),
+        (display_message, "@Recruited 4 Macedonian Levy Skirmishers from Edessa."),
+      ]),
+     ("edessa_rest", [], "Rest and resupply in Edessa (4 hours)",
+      [
+        (rest_for_hours, 4, 5, 1),
+        (change_screen_return),
+      ]),
+     ("edessa_leave", [], "Leave Edessa", [(change_screen_return)]),
+   ]),
+
+  ("alex_persian_camp", 0,
+   "You scout a fortified Persian forward outpost near the Granicus crossing. Persian Immortals and cavalry guard the ridge.",
+   "none",
+   [],
+   [
+     ("persian_camp_attack",
+      [(neg|troop_is_wounded, "trp_player"), (party_get_num_companions, ":n", "p_alex_persian_camp"), (gt, ":n", 0)],
+      "Attack the Persian Forward Camp (Granicus Battlefield)",
+      [
+        (assign, "$g_battle_result", 0),
+        (assign, "$g_engaged_enemy", 1),
+        (assign, "$g_alex_force_granicus", 1),
+        (set_battle_advantage, 0),
+        (set_party_battle_mode),
+        (set_jump_mission, "mt_lead_charge"),
+        (call_script, "script_setup_random_scene"),
+        (assign, "$g_next_menu", "mnu_alex_persian_camp"),
+        (jump_to_menu, "mnu_battle_debrief"),
+        (change_screen_mission),
+      ]),
+     ("persian_camp_reinforce",
+      [(party_get_num_companions, ":n", "p_alex_persian_camp"), (eq, ":n", 0)],
+      "[Test] Muster new Persian Garrison at Outpost",
+      [
+        (party_add_members, "p_alex_persian_camp", "trp_pers_sparabara", 4),
+        (party_add_members, "p_alex_persian_camp", "trp_pers_archer", 4),
+        (party_add_members, "p_alex_persian_camp", "trp_pers_immortal", 4),
+        (party_add_members, "p_alex_persian_camp", "trp_pers_cavalry", 4),
+      ]),
+     ("persian_camp_leave", [], "Pull back", [(change_screen_return)]),
+   ]),
+# === ALEX VERTICAL SLICE MENUS END ===
+
+# === CHARIOT SYSTEM BEGIN ===_MENUS
   ("chariot_proving_grounds", mnf_scale_picture,
    "Chariot & Cross-Era Vehicle Proving Grounds^^Try 22 driveable vehicles (classical chariots, Chu 3-horse chariot, 1866/ACWR wagons, modern bikes/cars/APC), PF carts, multi-passenger boarding, and the Olympia race.",
    "none",

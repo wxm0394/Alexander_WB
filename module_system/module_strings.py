@@ -4339,6 +4339,24 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("npc16_1","-Good with throwing and 1h^-Poor with 2h and crossbows"),
   #INVASION MODE END
   
+
+
+
+
+
+
+
+# === ALEX SKIRMISH BEGIN ===
+  ("alex_skirmish_welcome", "[Granicus Skirmish] 16 Macedonians vs 16 Persians! Press [I] to swap helms/armors/weapons, [Tab] to exit."),
+  ("alex_skirmish_victory", "[Victory] Persian Advance Patrol defeated! Press [Tab] to return."),
+  ("alex_skirmish_defeat", "[Defeat] You have fallen in battle! Press [Tab] to return."),
+  ("alex_pella_welcome", "[Pella Royal City] Explore Civic Centre, Stoa Armory & Harbor Triremes. Press [Tab] to return to city menu."),
+# === ALEX SKIRMISH END ===
+
+
+
+
+
 # === 0AD MUSEUM BEGIN ===
   ("0ad_museum_welcome", "[0 A.D. Museum] All 175 props loaded! Teleport: [5] Macedon | [6] Persia & Hanging Gardens | [7] Ptolemaic Egypt | [8] Athens & Sparta | [9] Warships & Siege | [0] Central Hub | [H] Help | [Tab] Exit"),
   ("0ad_museum_help", "[Controls] [5] Zone 1 Macedon (10) | [6] Zone 2 Persia & Gardens Foliage/Waterfall (36) | [7] Zone 3A Ptolemaic Egypt & Murals (28) | [8] Zone 3B Athens/Sparta/Greece (83) | [9] Zone 4 Naval Drydock & Siege (18) | [0] Central Chariots"),
@@ -4349,4 +4367,10 @@ We apologize sincerely if you contributed your suggestions and feedback but were
   ("0ad_museum_tp_6", "Teleported to [Zone 3B: Athens, Sparta & Hellenic States] - Inspect Propylaea, Gymnasium, Spartan Temple & broken roof-tile cutouts."),
   ("0ad_museum_tp_4", "Teleported to [Zone 4: Naval Drydock & Siege Arsenal] - Inspect Quinquereme, Trireme double-sided rigging shrouds, bronze rams, Oxybeles & Lithobolos."),
 # === 0AD MUSEUM END ===
+
+# === ALEX CHARIOT STRINGS BEGIN ===
+  ("chariot_dismount_hint", "Press [F] to dismount chariot."),
+  ("chariot_dismounted", "Dismounted from chariot."),
+# === ALEX CHARIOT STRINGS END ===
+
 ]

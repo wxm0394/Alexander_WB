@@ -1217,3 +1217,63 @@ itm_truck_pickup_raider|现代改装皮卡 (大灾变)
 itm_truck_pickup_raider_pl|现代改装皮卡
 itm_apc_modern_wheeled|现代多轮步兵战车 APC (大灾变)
 itm_apc_modern_wheeled_pl|现代多轮步兵战车
+itm_alex_a018_corinthian_helm|科林斯青铜战盔 (CMA)
+itm_alex_a018_corinthian_helm_pl|科林斯青铜战盔 (CMA)
+itm_z0ad_helm_phrygian_mace|马其顿羽饰弗里吉亚盔
+itm_z0ad_helm_phrygian_mace_pl|马其顿羽饰弗里吉亚盔
+itm_z0ad_helm_phrygian_philip|马其顿王室银质弗里吉亚盔
+itm_z0ad_helm_phrygian_philip_pl|马其顿王室银质弗里吉亚盔
+itm_z0ad_helm_thracian_crest|希腊羽饰色雷斯盔
+itm_z0ad_helm_thracian_crest_pl|希腊羽饰色雷斯盔
+itm_z0ad_helm_thracian_cap|色雷斯骑兵皮帽盔
+itm_z0ad_helm_thracian_cap_pl|色雷斯骑兵皮帽盔
+itm_z0ad_helm_boeotian|马其顿伙伴骑兵波奥提亚盔
+itm_z0ad_helm_boeotian_pl|马其顿伙伴骑兵波奥提亚盔
+itm_z0ad_helm_chalcidian|羽饰哈尔基季基铜盔
+itm_z0ad_helm_chalcidian_pl|羽饰哈尔基季基铜盔
+itm_z0ad_helm_pers_conical|波斯尖顶青铜盔
+itm_z0ad_helm_pers_conical_pl|波斯尖顶青铜盔
+itm_z0ad_helm_pers_kidaris|阿契美尼德波斯头巾冠
+itm_z0ad_helm_pers_kidaris_pl|阿契美尼德波斯头巾冠
+itm_z0ad_shield_aspis_mace|马其顿青铜阿斯皮斯圆盾
+itm_z0ad_shield_aspis_mace_pl|马其顿青铜阿斯皮斯圆盾
+itm_z0ad_shield_aspis_alex|亚历山大银饰阿斯皮斯大圆盾
+itm_z0ad_shield_aspis_alex_pl|亚历山大银饰阿斯皮斯大圆盾
+itm_z0ad_shield_pelta_mace|马其顿轻步兵新月盾
+itm_z0ad_shield_pelta_mace_pl|马其顿轻步兵新月盾
+itm_z0ad_shield_pelta_pers|波斯新月轻盾 (Taka)
+itm_z0ad_shield_pelta_pers_pl|波斯新月轻盾 (Taka)
+itm_z0ad_shield_pers_spara|波斯斯帕拉编织长盾
+itm_z0ad_shield_pers_spara_pl|波斯斯帕拉编织长盾
+itm_z0ad_shield_pers_gerron|波斯不死军格伦盾
+itm_z0ad_shield_pers_gerron_pl|波斯不死军格伦盾
+itm_z0ad_weap_sarissa|马其顿萨里沙长枪 (4.5m)
+itm_z0ad_weap_sarissa_pl|马其顿萨里沙长枪 (4.5m)
+itm_z0ad_weap_dory|希腊多里单手长矛 (2.35m)
+itm_z0ad_weap_dory_pl|希腊多里单手长矛 (2.35m)
+itm_z0ad_weap_xiphos|希腊西福斯青铜短剑
+itm_z0ad_weap_xiphos_pl|希腊西福斯青铜短剑
+itm_z0ad_weap_kopis|马其顿科皮斯反曲刀
+itm_z0ad_weap_kopis_pl|马其顿科皮斯反曲刀
+itm_z0ad_weap_javelin|马其顿轻步兵投掷标枪
+itm_z0ad_weap_javelin_pl|马其顿轻步兵投掷标枪
+itm_z0ad_weap_javelin_melee|马其顿标枪 (近战)
+itm_z0ad_weap_javelin_melee_pl|马其顿标枪 (近战)
+itm_z0ad_weap_pers_spear|波斯苹果尾饰长矛 (2.2m)
+itm_z0ad_weap_pers_spear_pl|波斯苹果尾饰长矛 (2.2m)
+itm_z0ad_weap_akinakes|波斯阿基纳克斯短剑
+itm_z0ad_weap_akinakes_pl|波斯阿基纳克斯短剑
+itm_z0ad_weap_pers_bow|波斯反曲复合弓
+itm_z0ad_weap_pers_bow_pl|波斯反曲复合弓
+itm_z0ad_weap_pers_arrows|波斯羽箭与箭袋
+itm_z0ad_weap_pers_arrows_pl|波斯羽箭与箭袋
+itm_alex_mace_tunic_ph|马其顿征召亚麻短袍
+itm_alex_mace_tunic_ph_pl|马其顿征召亚麻短袍
+itm_alex_mace_linothorax_ph|马其顿亚麻胸甲
+itm_alex_mace_linothorax_ph_pl|马其顿亚麻胸甲
+itm_alex_mace_cuirass_ph|马其顿青铜胸甲
+itm_alex_mace_cuirass_ph_pl|马其顿青铜胸甲
+itm_alex_pers_robe_ph|波斯长袍战衣
+itm_alex_pers_robe_ph_pl|波斯长袍战衣
+itm_alex_pers_scale_ph|波斯青铜鳞甲
+itm_alex_pers_scale_ph_pl|波斯青铜鳞甲

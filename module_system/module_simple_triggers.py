@@ -4050,4 +4050,29 @@ simple_triggers = [
    []),
   (24,
    []),
+
+# === ALEX PATROL RESPAWN BEGIN ===
+  (24,
+   [
+     (store_num_parties_of_template, ":num_patrols", "pt_alex_persian_patrol"),
+     (try_begin),
+       (lt, ":num_patrols", 2),
+       (set_spawn_radius, 2),
+       (spawn_around_party, "p_alex_persian_camp", "pt_alex_persian_patrol"),
+       (party_set_flags, reg0, pf_default_behavior, 0),
+       (party_set_ai_behavior, reg0, ai_bhvr_patrol_party),
+       (party_set_ai_object, reg0, "p_alex_village_edessa"),
+       (party_set_ai_patrol_radius, reg0, 12),
+     (try_end),
+     (party_get_num_companions, ":camp_size", "p_alex_persian_camp"),
+     (try_begin),
+       (lt, ":camp_size", 6),
+       (party_add_members, "p_alex_persian_camp", "trp_pers_sparabara", 4),
+       (party_add_members, "p_alex_persian_camp", "trp_pers_archer", 4),
+       (party_add_members, "p_alex_persian_camp", "trp_pers_immortal", 4),
+       (party_add_members, "p_alex_persian_camp", "trp_pers_cavalry", 2),
+     (try_end),
+   ]),
+# === ALEX PATROL RESPAWN END ===
+
 ]

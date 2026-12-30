@@ -1286,6 +1286,15 @@ tournament_triggers = [
 
 
 
+
+
+
+
+
+
+
+
+
 # === CHARIOT SYSTEM BEGIN ===_COMMON
 common_chariot_triggers = [
   (ti_before_mission_start, 0, 0, [], [
@@ -1318,6 +1327,7 @@ common_chariot_triggers = [
     (try_begin),
       (neg|agent_is_non_player, ":rider"),
       (assign, "$g_player_chariot_horse", ":horse"),
+      (display_message, "str_chariot_dismount_hint", 0xFFFFDD66),
       (try_begin),
         (ge, ":mnt_prof", 5),
         (display_message, "@Driving motor vehicle! [G] Full Throttle | [B] Board Ally | [N] Unload All | [V] Chase Cam", chr_color_info),
@@ -1606,6 +1616,156 @@ common_chariot_triggers = [
   (1.50, 0, 0, [], [
     (call_script, "script_chariot_ai_tactics"),
   ]),
+  # === ALEX CHARIOT DISMOUNT BEGIN ===
+  (0, 0, 0,
+    [
+      (key_clicked, key_f),
+      (get_player_agent_no, ":alex_p_agent"),
+      (ge, ":alex_p_agent", 0),
+      (agent_is_active, ":alex_p_agent"),
+      (agent_is_alive, ":alex_p_agent"),
+    ],
+    [
+      (get_player_agent_no, ":alex_p_agent"),
+      (try_begin),
+        # Branch A: Passenger dismount
+        (agent_slot_ge, ":alex_p_agent", slot_agent_chariot_passenger_of, 1),
+        (agent_get_slot, ":alex_enc", ":alex_p_agent", slot_agent_chariot_passenger_of),
+        (store_sub, ":alex_inst", ":alex_enc", 1),
+        (agent_get_slot, ":alex_seat", ":alex_p_agent", slot_agent_chariot_seat_no),
+        (agent_set_slot, ":alex_p_agent", slot_agent_chariot_passenger_of, 0),
+        (agent_set_slot, ":alex_p_agent", slot_agent_chariot_seat_no, 0),
+        (try_begin),
+          (ge, ":alex_inst", 0),
+          (prop_instance_is_valid, ":alex_inst"),
+          (try_begin),
+            (eq, ":alex_seat", 1),
+            (scene_prop_set_slot, ":alex_inst", slot_chariot_passenger_1, -1),
+          (else_try),
+            (eq, ":alex_seat", 2),
+            (scene_prop_set_slot, ":alex_inst", slot_chariot_passenger_2, -1),
+          (else_try),
+            (eq, ":alex_seat", 3),
+            (scene_prop_set_slot, ":alex_inst", slot_chariot_passenger_3, -1),
+          (try_end),
+          (scene_prop_get_slot, ":alex_h", ":alex_inst", slot_chariot_attached_horse),
+          (try_begin),
+            (ge, ":alex_h", 0),
+            (agent_is_active, ":alex_h"),
+            (agent_get_position, pos10, ":alex_h"),
+          (else_try),
+            (prop_instance_get_position, pos10, ":alex_inst"),
+          (try_end),
+        (else_try),
+          (agent_get_position, pos10, ":alex_p_agent"),
+        (try_end),
+        (set_fixed_point_multiplier, 100),
+        (copy_position, pos13, pos10),
+        (position_move_z, pos13, 80, 1),
+        (copy_position, pos11, pos10),
+        (position_move_x, pos11, -220),
+        (position_move_y, pos11, -100),
+        (copy_position, pos12, pos11),
+        (position_move_z, pos12, 80, 1),
+        (try_begin),
+          (neg|position_has_line_of_sight_to_position, pos13, pos12),
+          (copy_position, pos11, pos10),
+          (position_move_x, pos11, 220),
+          (position_move_y, pos11, -100),
+        (try_end),
+        (position_set_z_to_ground_level, pos11),
+        (agent_set_no_dynamics, ":alex_p_agent", 0),
+        (agent_set_position, ":alex_p_agent", pos11),
+        (agent_set_animation, ":alex_p_agent", "anim_stand", 0),
+        (assign, "$g_chariot_cam_enabled", 0),
+        (mission_cam_set_mode, 0, 0, 0),
+        (display_message, "str_chariot_dismounted", 0xFF88FF88),
+      (else_try),
+        # Branch B: Driver dismount (cleanly unseat via replacement chariot horse)
+        (agent_get_horse, ":alex_h", ":alex_p_agent"),
+        (ge, ":alex_h", 0),
+        (agent_is_active, ":alex_h"),
+        (agent_get_item_id, ":alex_it", ":alex_h"),
+        (is_between, ":alex_it", chariots_begin, chariots_end),
+        (agent_get_position, pos10, ":alex_h"),
+        (store_agent_hit_points, ":alex_hp", ":alex_h", 1),
+        (agent_get_slot, ":old_inst", ":alex_h", slot_agent_chariot_prop_instance),
+        (set_spawn_position, pos10),
+        (spawn_horse, ":alex_it", 0),
+        (assign, ":new_h", reg0),
+        (agent_set_hit_points, ":new_h", ":alex_hp", 1),
+        (call_script, "script_ensure_horse_chariot_prop", ":new_h"),
+        (agent_get_slot, ":new_inst", ":new_h", slot_agent_chariot_prop_instance),
+        (try_begin),
+          (ge, ":old_inst", 0),
+          (prop_instance_is_valid, ":old_inst"),
+          (ge, ":new_inst", 0),
+          (prop_instance_is_valid, ":new_inst"),
+          (neq, ":old_inst", ":new_inst"),
+          (store_add, ":new_enc", ":new_inst", 1),
+          (scene_prop_get_slot, ":pass_ag", ":old_inst", slot_chariot_passenger_1),
+          (try_begin),
+            (ge, ":pass_ag", 0),
+            (scene_prop_set_slot, ":new_inst", slot_chariot_passenger_1, ":pass_ag"),
+            (scene_prop_set_slot, ":old_inst", slot_chariot_passenger_1, -1),
+            (try_begin),
+              (agent_is_active, ":pass_ag"),
+              (agent_set_slot, ":pass_ag", slot_agent_chariot_passenger_of, ":new_enc"),
+            (try_end),
+          (try_end),
+          (scene_prop_get_slot, ":pass_ag", ":old_inst", slot_chariot_passenger_2),
+          (try_begin),
+            (ge, ":pass_ag", 0),
+            (scene_prop_set_slot, ":new_inst", slot_chariot_passenger_2, ":pass_ag"),
+            (scene_prop_set_slot, ":old_inst", slot_chariot_passenger_2, -1),
+            (try_begin),
+              (agent_is_active, ":pass_ag"),
+              (agent_set_slot, ":pass_ag", slot_agent_chariot_passenger_of, ":new_enc"),
+            (try_end),
+          (try_end),
+          (scene_prop_get_slot, ":pass_ag", ":old_inst", slot_chariot_passenger_3),
+          (try_begin),
+            (ge, ":pass_ag", 0),
+            (scene_prop_set_slot, ":new_inst", slot_chariot_passenger_3, ":pass_ag"),
+            (scene_prop_set_slot, ":old_inst", slot_chariot_passenger_3, -1),
+            (try_begin),
+              (agent_is_active, ":pass_ag"),
+              (agent_set_slot, ":pass_ag", slot_agent_chariot_passenger_of, ":new_enc"),
+            (try_end),
+          (try_end),
+          (scene_prop_set_slot, ":old_inst", slot_chariot_attached_horse, -1),
+          (init_position, pos14),
+          (position_set_x, pos14, 0),
+          (position_set_y, pos14, 0),
+          (position_set_z, pos14, -50000),
+          (prop_instance_set_position, ":old_inst", pos14),
+        (try_end),
+        (remove_agent, ":alex_h"),
+        (set_fixed_point_multiplier, 100),
+        (copy_position, pos13, pos10),
+        (position_move_z, pos13, 80, 1),
+        (copy_position, pos11, pos10),
+        (position_move_x, pos11, -220),
+        (position_move_y, pos11, -100),
+        (copy_position, pos12, pos11),
+        (position_move_z, pos12, 80, 1),
+        (try_begin),
+          (neg|position_has_line_of_sight_to_position, pos13, pos12),
+          (copy_position, pos11, pos10),
+          (position_move_x, pos11, 220),
+          (position_move_y, pos11, -100),
+        (try_end),
+        (position_set_z_to_ground_level, pos11),
+        (agent_set_position, ":alex_p_agent", pos11),
+        (agent_set_no_dynamics, ":alex_p_agent", 0),
+        (agent_set_animation, ":alex_p_agent", "anim_stand", 0),
+        (assign, "$g_player_chariot_horse", -1),
+        (assign, "$g_chariot_cam_enabled", 0),
+        (mission_cam_set_mode, 0, 0, 0),
+        (display_message, "str_chariot_dismounted", 0xFF88FF88),
+      (try_end),
+    ]),
+  # === ALEX CHARIOT DISMOUNT END ===
 ]
 # === CHARIOT SYSTEM END ===_COMMON
 
@@ -16348,6 +16508,73 @@ mission_templates = [
   ),
 
 
+
+
+
+
+
+
+
+# === ALEX SKIRMISH BEGIN ===
+  (
+    "alex_skirmish", mtf_battle_mode, -1,
+    "Macedon vs. Persia Granicus Skirmish (16 vs 16)",
+    [
+      (0, mtef_visitor_source|mtef_team_0, 0, aif_start_alarmed, 1, []),
+      (1, mtef_visitor_source|mtef_team_0, 0, aif_start_alarmed, 1, []),
+      (2, mtef_visitor_source|mtef_team_0, 0, aif_start_alarmed, 1, []),
+      (3, mtef_visitor_source|mtef_team_0, 0, aif_start_alarmed, 1, []),
+      (5, mtef_visitor_source|mtef_team_0, 0, aif_start_alarmed, 1, []),
+      (16, mtef_visitor_source|mtef_team_1, 0, aif_start_alarmed, 1, []),
+      (17, mtef_visitor_source|mtef_team_1, 0, aif_start_alarmed, 1, []),
+      (18, mtef_visitor_source|mtef_team_1, 0, aif_start_alarmed, 1, []),
+      (19, mtef_visitor_source|mtef_team_1, 0, aif_start_alarmed, 1, []),
+    ],
+    [
+      (ti_before_mission_start, 0, 0, [], [(scene_set_day_time, 15)]),
+      (0, 0, ti_once, [], [(display_message, "str_alex_skirmish_welcome", 0xFFFFDD66)]),
+      (ti_tab_pressed, 0, 0, [], [
+        (try_begin),
+          (eq, "$g_alex_skirmish_from_start", 1),
+          (jump_to_menu, "mnu_start_game_0"),
+        (try_end),
+        (finish_mission, 0),
+      ]),
+      (1, 4, ti_once, [
+        (store_mission_timer_a, ":t"),
+        (ge, ":t", 4),
+        (all_enemies_defeated, 2),
+        (neg|main_hero_fallen),
+      ], [(display_message, "str_alex_skirmish_victory", 0xFF88FF88)]),
+      (1, 4, ti_once, [(main_hero_fallen)], [(display_message, "str_alex_skirmish_defeat", 0xFFFF7777)]),
+    ] + common_chariot_triggers,
+  ),
+  (
+    "alex_pella_visit", 0, -1,
+    "Walking through Pella Royal City",
+    [
+      (0, mtef_visitor_source|mtef_team_0, 0, 0, 1, []),
+      (1, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (2, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (3, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (4, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (5, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (6, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (7, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (8, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (9, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (10, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (11, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+      (12, mtef_visitor_source|mtef_team_0, af_override_horse, 0, 1, []),
+    ],
+    [
+      (ti_before_mission_start, 0, 0, [], [(scene_set_day_time, 14)]),
+      (0, 0, ti_once, [], [(display_message, "str_alex_pella_welcome", 0xFFFFDD66)]),
+      (ti_tab_pressed, 0, 0, [], [(finish_mission, 0)]),
+    ] + common_chariot_triggers,
+  ),
+# === ALEX SKIRMISH END ===
+
 # === CHARIOT SYSTEM BEGIN ===_MISSIONS
   (
     "chariot_sandbox", mtf_battle_mode, -1,
@@ -16940,26 +17167,31 @@ mission_templates = [
         (set_fixed_point_multiplier, 100),
         # Spawn Golden Quadriga (EP 10), Persian Scythed Biga (EP 11), and 2 fast Courser mounts (EP 12..13) at Central Hub
         (entry_point_get_position, pos5, 10),
+        (position_set_z_to_ground_level, pos5),
         (set_spawn_position, pos5),
         (spawn_horse, "itm_chariot_quadriga_gold", 0),
         (call_script, "script_ensure_horse_chariot_prop", reg0),
 
         (entry_point_get_position, pos5, 11),
+        (position_set_z_to_ground_level, pos5),
         (set_spawn_position, pos5),
         (spawn_horse, "itm_chariot_persian_scythed", 0),
         (call_script, "script_ensure_horse_chariot_prop", reg0),
 
         (entry_point_get_position, pos5, 12),
+        (position_set_z_to_ground_level, pos5),
         (set_spawn_position, pos5),
         (spawn_horse, "itm_courser", 0),
 
         (entry_point_get_position, pos5, 13),
+        (position_set_z_to_ground_level, pos5),
         (set_spawn_position, pos5),
         (spawn_horse, "itm_arabian_horse_b", 0),
 
         # Spawn 12 strolling museum visitors along the avenues (EP 32..43) to verify AIMesh & scale reference
         (try_for_range, ":ep", 32, 44),
           (entry_point_get_position, pos5, ":ep"),
+          (position_set_z_to_ground_level, pos5),
           (set_spawn_position, pos5),
           (store_mod, ":odd", ":ep", 2),
           (try_begin),
@@ -16982,10 +17214,12 @@ mission_templates = [
           (else_try),
             (entry_point_get_position, pos5, 0),
           (try_end),
+          (position_set_z_to_ground_level, pos5),
           (agent_set_position, ":pl", pos5),
-          # Spawn a personal tour horse 2.5m beside the player for instant mounted/on-foot switching
+          # Spawn a personal tour horse 2.8m beside the player for instant mounted/on-foot switching
           (copy_position, pos6, pos5),
-          (position_move_x, pos6, 250),
+          (position_move_x, pos6, 280),
+          (position_set_z_to_ground_level, pos6),
           (set_spawn_position, pos6),
           (spawn_horse, "itm_arabian_horse_b", 0),
         (try_end),

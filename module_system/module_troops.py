@@ -242,8 +242,8 @@ tf_guarantee_all_wo_ranged = tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_
 
 troops = [
   ["player","Player","Player",tf_hero|tf_unmoveable_in_party_window,no_scene,reserved,fac_player_faction,
-   [],
-   str_4|agi_4|int_4|cha_4,wp(15),0,0x000000018000000136db6db6db6db6db00000000001db6db0000000000000000],
+   [itm_alex_a018_corinthian_helm, itm_alex_mace_cuirass_ph, itm_sarranid_boots_b, itm_z0ad_shield_aspis_alex, itm_z0ad_weap_dory, itm_z0ad_weap_kopis, itm_z0ad_weap_javelin, itm_z0ad_weap_pers_bow, itm_z0ad_weap_pers_arrows, itm_z0ad_helm_phrygian_mace, itm_z0ad_helm_phrygian_philip, itm_z0ad_helm_thracian_crest, itm_z0ad_helm_thracian_cap, itm_z0ad_helm_boeotian, itm_z0ad_helm_chalcidian, itm_z0ad_helm_pers_conical, itm_z0ad_helm_pers_kidaris, itm_z0ad_shield_aspis_mace, itm_z0ad_shield_pelta_mace, itm_z0ad_shield_pelta_pers, itm_z0ad_shield_pers_spara, itm_z0ad_shield_pers_gerron, itm_z0ad_weap_sarissa, itm_z0ad_weap_xiphos, itm_z0ad_weap_pers_spear, itm_z0ad_weap_akinakes, itm_alex_mace_tunic_ph, itm_alex_mace_linothorax_ph, itm_alex_pers_robe_ph, itm_alex_pers_scale_ph],
+   str_4|agi_4|int_4|cha_4,wp(15),knows_inventory_management_5|knows_shield_3|knows_power_draw_3|knows_power_throw_3|knows_riding_6|knows_athletics_5,0x000000018000000136db6db6db6db6db00000000001db6db0000000000000000],
   ["multiplayer_profile_troop_male","multiplayer_profile_troop_male","multiplayer_profile_troop_male", tf_hero|tf_guarantee_all, 0, 0,fac_commoners,
    [itm_leather_jerkin, itm_leather_boots],
    0, 0, 0, 0x000000018000000136db6db6db6db6db00000000001db6db0000000000000000],
@@ -1776,7 +1776,7 @@ troops = [
   
 # Chests
   ["zendar_chest","{!}Zendar Chest","{!}Zendar Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,
-   [],def_attrib|level(18),wp(60),knows_common, 0],
+   [itm_alex_a018_corinthian_helm, itm_z0ad_helm_phrygian_mace, itm_z0ad_helm_phrygian_philip, itm_z0ad_helm_thracian_crest, itm_z0ad_helm_thracian_cap, itm_z0ad_helm_boeotian, itm_z0ad_helm_chalcidian, itm_z0ad_helm_pers_conical, itm_z0ad_helm_pers_kidaris, itm_z0ad_shield_aspis_mace, itm_z0ad_shield_aspis_alex, itm_z0ad_shield_pelta_mace, itm_z0ad_shield_pelta_pers, itm_z0ad_shield_pers_spara, itm_z0ad_shield_pers_gerron, itm_z0ad_weap_sarissa, itm_z0ad_weap_dory, itm_z0ad_weap_xiphos, itm_z0ad_weap_kopis, itm_z0ad_weap_javelin, itm_z0ad_weap_pers_spear, itm_z0ad_weap_akinakes, itm_z0ad_weap_pers_bow, itm_z0ad_weap_pers_arrows, itm_alex_mace_tunic_ph, itm_alex_mace_linothorax_ph, itm_alex_mace_cuirass_ph, itm_alex_pers_robe_ph, itm_alex_pers_scale_ph],def_attrib|level(18),wp(60),knows_common, 0],
   ["tutorial_chest_1","{!}Melee Weapons Chest","{!}Melee Weapons Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[itm_tutorial_sword, itm_tutorial_axe, itm_tutorial_spear, itm_tutorial_club, itm_tutorial_battle_axe],def_attrib|level(18),wp(60),knows_common, 0],
   ["tutorial_chest_2","{!}Ranged Weapons Chest","{!}Ranged Weapons Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[itm_tutorial_short_bow, itm_tutorial_arrows, itm_tutorial_crossbow, itm_tutorial_bolts, itm_tutorial_throwing_daggers],def_attrib|level(18),wp(60),knows_common, 0],
   ["bonus_chest_1","{!}Bonus Chest","{!}Bonus Chest",tf_hero|tf_inactive, 0,reserved,  fac_neutral,[itm_strange_armor,itm_strange_short_sword],def_attrib|level(18),wp(60),knows_common, 0],
@@ -2623,6 +2623,77 @@ troops = [
    ["coop_companion_equipment_sets_end","{!}multiplayer_end","{!}multiplayer_end", 0, 0, 0, fac_kingdom_5, [], 0, 0, 0, 0, 0],
 
   
+# === ALEX SAMPLE TROOPS BEGIN ===
+  # Macedon 4-Tier Sample Tree
+  ["mace_levy", "Macedonian Levy Skirmisher", "Macedonian Levy Skirmishers",
+   tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_ranged|tf_guarantee_shield, 0, 0, fac_kingdom_1,
+   [itm_z0ad_weap_javelin, itm_z0ad_weap_xiphos, itm_z0ad_shield_pelta_mace, itm_alex_mace_tunic_ph, itm_wrapping_boots, itm_z0ad_helm_thracian_cap],
+   str_9|agi_10|int_6|cha_6|level(8), wp_one_handed(80)|wp_throwing(95),
+   knows_ironflesh_1|knows_power_throw_2|knows_shield_2|knows_athletics_3,
+   swadian_face_young_1, swadian_face_older_2],
+
+  ["mace_phalangite", "Macedonian Phalangite", "Macedonian Phalangites",
+   tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, 0, 0, fac_kingdom_1,
+   [itm_z0ad_weap_sarissa, itm_z0ad_weap_xiphos, itm_z0ad_shield_pelta_mace, itm_alex_mace_linothorax_ph, itm_sarranid_boots_a, itm_z0ad_helm_phrygian_mace, itm_z0ad_helm_thracian_crest],
+   str_13|agi_10|int_7|cha_7|level(16), wp_polearm(135)|wp_one_handed(105),
+   knows_ironflesh_3|knows_power_strike_3|knows_shield_3|knows_athletics_3,
+   swadian_face_young_1, swadian_face_older_2],
+
+  ["mace_hypaspist", "Macedonian Hypaspist", "Macedonian Hypaspists",
+   tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, 0, 0, fac_kingdom_1,
+   [itm_z0ad_weap_dory, itm_z0ad_weap_xiphos, itm_z0ad_shield_aspis_mace, itm_alex_mace_linothorax_ph, itm_alex_mace_cuirass_ph, itm_sarranid_boots_b, itm_z0ad_helm_chalcidian, itm_alex_a018_corinthian_helm],
+   str_16|agi_13|int_8|cha_8|level(22), wp_polearm(155)|wp_one_handed(145),
+   knows_ironflesh_4|knows_power_strike_4|knows_shield_5|knows_athletics_4,
+   swadian_face_young_1, swadian_face_older_2],
+
+  ["mace_companion_cav", "Macedonian Companion Cavalry", "Macedonian Companion Cavalry",
+   tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse, 0, 0, fac_kingdom_1,
+   [itm_z0ad_weap_kopis, itm_z0ad_weap_dory, itm_alex_mace_cuirass_ph, itm_sarranid_boots_c, itm_z0ad_helm_boeotian, itm_z0ad_helm_phrygian_philip, itm_courser, itm_hunter],
+   str_18|agi_15|int_9|cha_10|level(26), wp_one_handed(165)|wp_polearm(160),
+   knows_riding_6|knows_ironflesh_5|knows_power_strike_5|knows_shield_3,
+   swadian_face_young_1, swadian_face_older_2],
+
+  # Persia 4-Tier Sample Tree
+  ["pers_sparabara", "Persian Sparabara", "Persian Sparabara",
+   tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, 0, 0, fac_outlaws,
+   [itm_z0ad_weap_pers_spear, itm_z0ad_weap_akinakes, itm_z0ad_shield_pers_spara, itm_alex_pers_robe_ph, itm_nomad_boots, itm_z0ad_helm_pers_kidaris],
+   str_11|agi_10|int_6|cha_6|level(11), wp_polearm(105)|wp_one_handed(95),
+   knows_ironflesh_2|knows_power_strike_2|knows_shield_3|knows_athletics_3,
+   man_face_young_1, man_face_older_2],
+
+  ["pers_archer", "Persian Foot Archer", "Persian Foot Archers",
+   tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_ranged, 0, 0, fac_outlaws,
+   [itm_z0ad_weap_pers_bow, itm_z0ad_weap_pers_arrows, itm_z0ad_weap_akinakes, itm_alex_pers_robe_ph, itm_nomad_boots, itm_z0ad_helm_pers_kidaris],
+   str_11|agi_12|int_6|cha_6|level(13), wp_archery(125)|wp_one_handed(85),
+   knows_power_draw_4|knows_athletics_4|knows_ironflesh_2,
+   man_face_young_1, man_face_older_2],
+
+  ["pers_immortal", "Persian Immortal", "Persian Immortals",
+   tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield, 0, 0, fac_outlaws,
+   [itm_z0ad_weap_pers_spear, itm_z0ad_weap_akinakes, itm_z0ad_shield_pers_gerron, itm_alex_pers_scale_ph, itm_sarranid_boots_b, itm_z0ad_helm_pers_conical, itm_z0ad_helm_pers_kidaris],
+   str_15|agi_13|int_8|cha_8|level(22), wp_polearm(150)|wp_one_handed(145),
+   knows_ironflesh_4|knows_power_strike_4|knows_shield_4|knows_athletics_4,
+   man_face_young_1, man_face_older_2],
+
+  ["pers_cavalry", "Persian Heavy Cavalry", "Persian Heavy Cavalry",
+   tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_shield|tf_guarantee_horse, 0, 0, fac_outlaws,
+   [itm_z0ad_weap_pers_spear, itm_z0ad_weap_akinakes, itm_z0ad_shield_pelta_pers, itm_alex_pers_scale_ph, itm_sarranid_boots_b, itm_z0ad_helm_pers_conical, itm_arabian_horse_b, itm_steppe_horse],
+   str_17|agi_14|int_8|cha_9|level(24), wp_polearm(150)|wp_one_handed(140),
+   knows_riding_5|knows_ironflesh_4|knows_power_strike_4|knows_shield_4,
+   man_face_young_1, man_face_older_2],
+
+  ["alex_pella_armorer", "Pella Royal Armorer", "Pella Royal Armorer",
+   tf_hero|tf_is_merchant, 0, 0, fac_commoners,
+   [itm_alex_a018_corinthian_helm, itm_z0ad_helm_phrygian_mace, itm_z0ad_helm_phrygian_philip, itm_z0ad_helm_thracian_crest, itm_z0ad_helm_thracian_cap, itm_z0ad_helm_boeotian, itm_z0ad_helm_chalcidian, itm_z0ad_helm_pers_conical, itm_z0ad_helm_pers_kidaris, itm_z0ad_shield_aspis_mace, itm_z0ad_shield_aspis_alex, itm_z0ad_shield_pelta_mace, itm_z0ad_shield_pelta_pers, itm_z0ad_shield_pers_spara, itm_z0ad_shield_pers_gerron, itm_z0ad_weap_sarissa, itm_z0ad_weap_dory, itm_z0ad_weap_xiphos, itm_z0ad_weap_kopis, itm_z0ad_weap_javelin, itm_z0ad_weap_pers_spear, itm_z0ad_weap_akinakes, itm_z0ad_weap_pers_bow, itm_z0ad_weap_pers_arrows, itm_alex_mace_tunic_ph, itm_alex_mace_linothorax_ph, itm_alex_mace_cuirass_ph, itm_alex_pers_robe_ph, itm_alex_pers_scale_ph, itm_sarranid_boots_c],
+   def_attrib|level(15), wp(60), knows_inventory_management_10|knows_trade_5,
+   swadian_face_young_1, swadian_face_older_2],
+
+  ["alex_pella_elder", "Pella Magistrate", "Pella Magistrate",
+   tf_hero, 0, 0, fac_commoners,
+   [itm_alex_mace_linothorax_ph, itm_z0ad_helm_phrygian_philip, itm_sarranid_boots_c, itm_z0ad_weap_xiphos],
+   def_attrib|level(14), wp(60), knows_common,
+   swadian_face_middle_1, swadian_face_older_2],
+# === ALEX SAMPLE TROOPS END ===
 # === CHARIOT SYSTEM BEGIN ===
   ["persian_scythed_charioteer", "Persian Scythed Charioteer", "Persian Scythed Charioteers",
    tf_mounted|tf_guarantee_boots|tf_guarantee_armor|tf_guarantee_helmet|tf_guarantee_horse, 0, 0, fac_kingdom_6,
@@ -2820,3 +2891,12 @@ upgrade(troops,"hunter_woman","fighter_woman")
 upgrade(troops,"fighter_woman","sword_sister")
 upgrade(troops,"refugee","follower_woman")
 upgrade(troops,"peasant_woman","follower_woman")
+
+# === ALEX SAMPLE UPGRADES BEGIN ===
+upgrade(troops, "mace_levy", "mace_phalangite")
+upgrade2(troops, "mace_phalangite", "mace_hypaspist", "mace_companion_cav")
+upgrade(troops, "mace_hypaspist", "mace_companion_cav")
+
+upgrade2(troops, "pers_sparabara", "pers_archer", "pers_immortal")
+upgrade(troops, "pers_immortal", "pers_cavalry")
+# === ALEX SAMPLE UPGRADES END ===

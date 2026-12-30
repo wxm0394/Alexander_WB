@@ -1,5 +1,5 @@
 itemsfile version 3
-643
+673
  itm_no_item INVALID_ITEM INVALID_ITEM 1  invalid_item 0  12582914 9223388529554358287 3 0 1.500000 100 0 0 0 0 16384 103 0 90 0 522 528
  0
 0
@@ -2511,6 +2511,126 @@ itemsfile version 3
 0
 
  itm_javelin_bow_ammo Shooting_Javelins Shooting_Javelins 2  javelin_bow_ammo 0  javelins_quiver_new 3458764513820540928  32773 2147483648 0 0 4.000000 100 0 0 0 0 0 0 0 75 15 290 0
+ 0
+0
+
+ itm_alex_a018_corinthian_helm Corinthian_Bronze_Helm Corinthian_Bronze_Helm 1  alex_a018_corinthian_helm 0  1073807372 0 1200 704643238 2.000000 100 48 0 0 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_z0ad_helm_phrygian_mace Macedonian_Crested_Phrygian_Helm Macedonian_Crested_Phrygian_Helm 1  z0ad_helm_phrygian_mace 0  1073807372 0 950 704643238 2.000000 100 44 0 0 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_z0ad_helm_phrygian_philip Royal_Silver_Phrygian_Helm Royal_Silver_Phrygian_Helm 1  z0ad_helm_phrygian_philip 0  1073807372 0 1650 704643238 2.000000 100 50 0 0 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_z0ad_helm_thracian_crest Hellenic_Crested_Thracian_Helm Hellenic_Crested_Thracian_Helm 1  z0ad_helm_thracian_crest 0  1073807372 0 880 704643238 1.750000 100 42 0 0 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_z0ad_helm_thracian_cap Thracian_Leather_Cavalry_Cap Thracian_Leather_Cavalry_Cap 1  z0ad_helm_thracian_cap 0  1073807372 0 280 123731968 1.000000 100 24 0 0 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_z0ad_helm_boeotian Companion_Boeotian_Helm Companion_Boeotian_Helm 1  z0ad_helm_boeotian 0  1073807372 0 820 704643238 1.750000 100 40 0 0 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_z0ad_helm_chalcidian Crested_Chalcidian_Helm Crested_Chalcidian_Helm 1  z0ad_helm_chalcidian 0  1073807372 0 1050 704643238 2.000000 100 45 0 0 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_z0ad_helm_pers_conical Persian_Conical_Bronze_Helm Persian_Conical_Bronze_Helm 1  z0ad_helm_pers_conical 0  1073807372 0 620 704643238 1.500000 100 36 0 0 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_z0ad_helm_pers_kidaris Achaemenid_Persian_Kidaris Achaemenid_Persian_Kidaris 1  z0ad_helm_pers_kidaris 0  1073807372 0 160 123731968 0.750000 100 18 0 0 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_z0ad_shield_aspis_mace Macedonian_Bronze_Aspis Macedonian_Bronze_Aspis 1  z0ad_shield_aspis_mace 0  327687 5100273664 780 167772194 5.500000 100 0 18 0 0 620 80 0 45 0 0 0
+ 0
+0
+
+ itm_z0ad_shield_aspis_alex Royal_Silver_Aspis Royal_Silver_Aspis 1  z0ad_shield_aspis_alex 0  327687 5100273664 1450 167772194 5.000000 100 0 22 0 0 760 84 0 45 0 0 0
+ 0
+0
+
+ itm_z0ad_shield_pelta_mace Macedonian_Wicker_Pelta Macedonian_Wicker_Pelta 1  z0ad_shield_pelta_mace 0  327687 5100273664 240 167772194 2.000000 100 0 10 0 0 340 96 0 33 0 0 0
+ 0
+0
+
+ itm_z0ad_shield_pelta_pers Persian_Crescent_Pelta Persian_Crescent_Pelta 1  z0ad_shield_pelta_pers 0  327687 5100273664 220 167772194 2.000000 100 0 10 0 0 320 96 0 33 0 0 0
+ 0
+0
+
+ itm_z0ad_shield_pers_spara Persian_Wicker_Spara Persian_Wicker_Spara 1  z0ad_shield_pers_spara 0  327687 6442450944 380 167772194 3.750000 100 0 12 0 0 460 78 52 29 0 0 0
+ 0
+0
+
+ itm_z0ad_shield_pers_gerron Immortal_Gerron_Shield Immortal_Gerron_Shield 1  z0ad_shield_pers_gerron 0  327687 4831838208 520 167772194 3.500000 100 0 15 0 0 500 85 44 34 0 0 0
+ 0
+0
+
+ itm_z0ad_weap_sarissa Macedonian_Sarissa_Pike Macedonian_Sarissa_Pike 1  z0ad_weap_sarissa 0  409272324 4222124851987200 240 8202 4.500000 100 0 0 0 0 16384 76 0 330 0 288 528
+ 0
+0
+
+ itm_z0ad_weap_dory Hellenic_Dory_Spear Hellenic_Dory_Spear 1  z0ad_weap_dory 0  1078263812 4222131026005760 160 8202 2.250000 100 0 0 0 0 20480 96 0 150 0 285 532
+ 0
+0
+
+ itm_z0ad_weap_xiphos Hellenic_Bronze_Xiphos Hellenic_Bronze_Xiphos 1  z0ad_weap_xiphos 0  4259842 9223388529822793743 280 155668 1.000000 100 0 0 0 0 28672 104 0 60 0 280 28
+ 0
+0
+
+ itm_z0ad_weap_kopis Macedonian_Kopis Macedonian_Kopis 1  z0ad_weap_kopis 0  4259842 9223388529822793743 420 155668 1.250000 100 0 0 0 0 33792 100 0 64 0 274 33
+ 0
+0
+
+ itm_z0ad_weap_javelin Macedonian_Javelins Macedonian_Javelins 2  z0ad_weap_javelin 0  z0ad_weap_javelin_quiver 3458764513820540928  541130762 36507484160 260 4398046781448 3.500000 100 0 0 0 0 0 92 28 75 6 292 0
+ 0
+0
+
+ itm_z0ad_weap_javelin_melee Macedonian_Javelin_(Melee) Macedonian_Javelin_(Melee) 1  z0ad_weap_javelin 0  4456452 4222126999473920 260 8202 1.000000 100 0 0 0 0 16384 96 0 75 0 278 528
+ 0
+0
+
+ itm_z0ad_weap_pers_spear Persian_Apple-Butt_Spear Persian_Apple-Butt_Spear 1  z0ad_weap_pers_spear 0  1078263812 4222131026005760 150 8202 2.000000 100 0 0 0 0 19456 97 0 140 0 284 531
+ 0
+0
+
+ itm_z0ad_weap_akinakes Persian_Akinakes Persian_Akinakes 1  z0ad_weap_akinakes 0  4259842 9223388530359664655 240 155668 0.750000 100 0 0 0 0 24576 106 0 50 0 281 24
+ 0
+0
+
+ itm_z0ad_weap_pers_bow Persian_Recurve_Bow Persian_Recurve_Bow 1  z0ad_weap_pers_bow 0  6357000 2952794112 360 655370 1.000000 100 0 0 0 0 0 92 58 0 0 279 0
+ 0
+0
+
+ itm_z0ad_weap_pers_arrows Persian_Quiver_Arrows Persian_Quiver_Arrows 3  z0ad_weap_pers_arrows 0  z0ad_weap_pers_arrows 2305843009213693952  z0ad_weap_pers_quiver 3458764513820540928  65541 1610612736 280 4398046511112 3.000000 100 0 0 0 0 0 0 0 102 30 260 0
+ 0
+0
+
+ itm_alex_mace_tunic_ph Macedonian_Levy_Chiton Macedonian_Levy_Chiton 1  alex_pbr_mace_tunic 0  553713677 0 80 123731968 3.000000 100 0 14 6 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_alex_mace_linothorax_ph Macedonian_Linothorax Macedonian_Linothorax 1  alex_pbr_mace_linothorax 0  16842765 0 650 704643236 10.000000 100 0 34 10 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_alex_mace_cuirass_ph Macedonian_Bronze_Cuirass Macedonian_Bronze_Cuirass 1  alex_pbr_mace_cuirass 0  16842765 0 1400 704643236 14.000000 100 0 44 14 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_alex_pers_robe_ph Persian_Royal_Tunic Persian_Royal_Tunic 1  alex_pbr_pers_robe 0  553713677 0 110 123731968 4.000000 100 0 16 8 0 0 0 0 0 0 0 0
+ 0
+0
+
+ itm_alex_pers_scale_ph Persian_Bronze_Scale_Armor Persian_Bronze_Scale_Armor 1  alex_pbr_pers_scale 0  16842765 0 980 704643236 13.000000 100 0 38 12 0 0 0 0 0 0 0 0
  0
 0
 

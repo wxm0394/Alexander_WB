@@ -327,4 +327,11 @@ parties = [
   ("reserved_3"                  ,"{!}last_spawn_point",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(0., 0),[(trp_looter,15,0)]),
   ("reserved_4"                  ,"{!}last_spawn_point",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(0., 0),[(trp_looter,15,0)]),
   ("reserved_5"                  ,"{!}last_spawn_point",    pf_disabled|pf_is_static, no_menu, pt_none, fac_commoners,0,ai_bhvr_hold,0,(0., 0),[(trp_looter,15,0)]),
-  ]
+
+# === ALEX VERTICAL SLICE PARTIES BEGIN ===
+  ("alex_pella", "Pella", icon_town|pf_is_static|pf_always_visible|pf_hide_defenders|pf_label_large, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (14.5, 53.0), [], 180),
+  ("alex_village_edessa", "Edessa", icon_village_a|pf_is_static|pf_always_visible|pf_hide_defenders|pf_label_medium, no_menu, pt_none, fac_neutral, 0, ai_bhvr_hold, 0, (22.5, 52.5), [], 0),
+  ("alex_persian_camp", "Persian Forward Camp", icon_camp|pf_is_static|pf_always_visible|pf_quest_party|pf_label_medium, no_menu, pt_none, fac_outlaws, 0, ai_bhvr_hold, 0, (37.0, 52.0), [(trp_pers_sparabara, 4, 0), (trp_pers_archer, 4, 0), (trp_pers_immortal, 4, 0), (trp_pers_cavalry, 4, 0)], 0),
+# === ALEX VERTICAL SLICE PARTIES END ===
+
+]

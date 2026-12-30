@@ -153,4 +153,10 @@ party_templates = [
   ("bandit_lair_templates_end","{!}bandit_lair_templates_end",icon_axeman|carries_goods(2)|pf_is_static,0,fac_outlaws,bandit_personality,[(trp_sea_raider,15,50)]),
 
   ("leaded_looters","Band of robbers",icon_axeman|carries_goods(8)|pf_quest_party,0,fac_neutral,bandit_personality,[(trp_looter_leader,1,1),(trp_looter,3,3)]),
+
+# === ALEX SAMPLE PARTIES BEGIN ===
+  ("alex_persian_patrol", "Persian Advance Patrol", icon_axeman|carries_goods(2)|pf_quest_party, 0, fac_outlaws, bandit_personality,
+   [(trp_pers_sparabara, 4, 4), (trp_pers_archer, 3, 4), (trp_pers_immortal, 3, 4), (trp_pers_cavalry, 2, 4)]),
+# === ALEX SAMPLE PARTIES END ===
+
 ]

@@ -77,8 +77,8 @@ STRINGS_BLOCK = f"""{BEGIN}
 {END}"""
 
 SCENES_BLOCK = f"""{BEGIN}
-  ("0ad_open_air_museum", sf_generate, "none", "none", (-20,-20), (440,440), -100,
-   "0x0000000030000500000691a400003efe00004b34000059be", [], [], "outer_terrain_plain"),
+  ("0ad_open_air_museum", sf_generate, "none", "none", (-20,-20), (1000,1000), -100,
+   "0x0000000730000000000fffff000000008000000000000000", [], [], "outer_terrain_plain"),
 {END}"""
 
 MISSION_BLOCK = f"""{BEGIN}
@@ -100,26 +100,31 @@ MISSION_BLOCK = f"""{BEGIN}
         (set_fixed_point_multiplier, 100),
         # Spawn Golden Quadriga (EP 10), Persian Scythed Biga (EP 11), and 2 fast Courser mounts (EP 12..13) at Central Hub
         (entry_point_get_position, pos5, 10),
+        (position_set_z_to_ground_level, pos5),
         (set_spawn_position, pos5),
         (spawn_horse, "itm_chariot_quadriga_gold", 0),
         (call_script, "script_ensure_horse_chariot_prop", reg0),
 
         (entry_point_get_position, pos5, 11),
+        (position_set_z_to_ground_level, pos5),
         (set_spawn_position, pos5),
         (spawn_horse, "itm_chariot_persian_scythed", 0),
         (call_script, "script_ensure_horse_chariot_prop", reg0),
 
         (entry_point_get_position, pos5, 12),
+        (position_set_z_to_ground_level, pos5),
         (set_spawn_position, pos5),
         (spawn_horse, "itm_courser", 0),
 
         (entry_point_get_position, pos5, 13),
+        (position_set_z_to_ground_level, pos5),
         (set_spawn_position, pos5),
         (spawn_horse, "itm_arabian_horse_b", 0),
 
         # Spawn 12 strolling museum visitors along the avenues (EP 32..43) to verify AIMesh & scale reference
         (try_for_range, ":ep", 32, 44),
           (entry_point_get_position, pos5, ":ep"),
+          (position_set_z_to_ground_level, pos5),
           (set_spawn_position, pos5),
           (store_mod, ":odd", ":ep", 2),
           (try_begin),
@@ -142,10 +147,12 @@ MISSION_BLOCK = f"""{BEGIN}
           (else_try),
             (entry_point_get_position, pos5, 0),
           (try_end),
+          (position_set_z_to_ground_level, pos5),
           (agent_set_position, ":pl", pos5),
-          # Spawn a personal tour horse 2.5m beside the player for instant mounted/on-foot switching
+          # Spawn a personal tour horse 2.8m beside the player for instant mounted/on-foot switching
           (copy_position, pos6, pos5),
-          (position_move_x, pos6, 250),
+          (position_move_x, pos6, 280),
+          (position_set_z_to_ground_level, pos6),
           (set_spawn_position, pos6),
           (spawn_horse, "itm_arabian_horse_b", 0),
         (try_end),

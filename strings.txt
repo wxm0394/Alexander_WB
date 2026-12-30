@@ -1,5 +1,5 @@
 stringsfile version 1
-3407
+3413
 str_no_string NO_STRING!
 str_empty_string _
 str_yes Yes.
@@ -3399,6 +3399,10 @@ str_npc13_1 -Good_with_1h_and_bows^-Poor_with_2h
 str_npc14_1 -Good_with_1h^-Good_all-rounder
 str_npc15_1 -Good_with_2h_and_bows^-Poor_with_crossbows_and_throwing
 str_npc16_1 -Good_with_throwing_and_1h^-Poor_with_2h_and_crossbows
+str_alex_skirmish_welcome [Granicus_Skirmish]_16_Macedonians_vs_16_Persians!_Press_[I]_to_swap_helms/armors/weapons,_[Tab]_to_exit.
+str_alex_skirmish_victory [Victory]_Persian_Advance_Patrol_defeated!_Press_[Tab]_to_return.
+str_alex_skirmish_defeat [Defeat]_You_have_fallen_in_battle!_Press_[Tab]_to_return.
+str_alex_pella_welcome [Pella_Royal_City]_Explore_Civic_Centre,_Stoa_Armory_&_Harbor_Triremes._Press_[Tab]_to_return_to_city_menu.
 str_0ad_museum_welcome [0_A.D._Museum]_All_175_props_loaded!_Teleport:_[5]_Macedon_|_[6]_Persia_&_Hanging_Gardens_|_[7]_Ptolemaic_Egypt_|_[8]_Athens_&_Sparta_|_[9]_Warships_&_Siege_|_[0]_Central_Hub_|_[H]_Help_|_[Tab]_Exit
 str_0ad_museum_help [Controls]_[5]_Zone_1_Macedon_(10)_|_[6]_Zone_2_Persia_&_Gardens_Foliage/Waterfall_(36)_|_[7]_Zone_3A_Ptolemaic_Egypt_&_Murals_(28)_|_[8]_Zone_3B_Athens/Sparta/Greece_(83)_|_[9]_Zone_4_Naval_Drydock_&_Siege_(18)_|_[0]_Central_Chariots
 str_0ad_museum_tp_0 Teleported_to_Central_Triumphal_Hub_(Golden_Quadriga_&_Scythed_Chariot_ready).
@@ -3407,3 +3411,5 @@ str_0ad_museum_tp_2 Teleported_to_[Zone_2:_Persia_&_Hanging_Gardens]_-_Inspect_1
 str_0ad_museum_tp_3 Teleported_to_[Zone_3A:_Ptolemaic_Egypt]_-_Inspect_Temple_giant-cane_foliage,_Barracks/Fortress_cutout_murals_&_Lighthouse.
 str_0ad_museum_tp_6 Teleported_to_[Zone_3B:_Athens,_Sparta_&_Hellenic_States]_-_Inspect_Propylaea,_Gymnasium,_Spartan_Temple_&_broken_roof-tile_cutouts.
 str_0ad_museum_tp_4 Teleported_to_[Zone_4:_Naval_Drydock_&_Siege_Arsenal]_-_Inspect_Quinquereme,_Trireme_double-sided_rigging_shrouds,_bronze_rams,_Oxybeles_&_Lithobolos.
+str_chariot_dismount_hint Press_[F]_to_dismount_chariot.
+str_chariot_dismounted Dismounted_from_chariot.

@@ -185,6 +185,80 @@ class AIMeshBuilder:
         return bytes(out)
 
 
+GROUND_PAINT_MAGIC = -11873882  # 0xFF4AD1A6 (ground_paint_saved_magic)
+GROUND_PAINT_LAYERS = [
+    (0, "gray_stone"),
+    (1, "brown_stone"),
+    (2, "turf"),
+    (3, "steppe"),
+    (4, "snow"),
+    (5, "earth"),
+    (6, "desert"),
+    (7, "forest"),
+    (8, "pebbles"),
+    (9, "village"),
+    (10, "path"),
+    (-7793, "ground_elevation"),
+    (-12565, "ground_leveling"),
+]
+
+
+def _encode_gp_rle(values: list, is_float: bool) -> bytes:
+    """Encode nx*ny ground_paint cells into Warband's exact (skip, plen + data) RLE stream."""
+    total = len(values)
+    nonzero = (lambda v: abs(v) > 1e-6) if is_float else (lambda v: v != 0)
+    out = bytearray()
+    i = 0
+    while i < total and not nonzero(values[i]):
+        i += 1
+    out.extend(struct.pack("<I", i))
+    while i < total:
+        j = i
+        while j < total and nonzero(values[j]):
+            j += 1
+        plen = j - i
+        out.extend(struct.pack("<I", plen))
+        if is_float:
+            out.extend(struct.pack(f"<{plen}f", *values[i:j]))
+        else:
+            out.extend(bytes(int(v) & 0xFF for v in values[i:j]))
+        i = j
+        if i >= total:
+            break
+        k = i
+        while k < total and not nonzero(values[k]):
+            k += 1
+        out.extend(struct.pack("<I", k - i))
+        i = k
+    return bytes(out)
+
+
+def build_ground_paint_section(nx: int, ny: int, layer_grids: dict[str, list] | None = None) -> bytes:
+    """Build a valid Warband 13-layer ground_paint section with 0xFF4AD1A6 magic."""
+    total = nx * ny
+    layer_grids = layer_grids or {}
+    payload = bytearray()
+    payload.extend(struct.pack("<III", len(GROUND_PAINT_LAYERS), nx, ny))
+    for lid, lname in GROUND_PAINT_LAYERS:
+        lb = lname.encode("latin1")
+        payload.extend(struct.pack("<iI", lid, len(lb)))
+        payload.extend(lb)
+        grid = layer_grids.get(lname)
+        if grid is None:
+            payload.extend(struct.pack("<I", 0))
+            continue
+        assert len(grid) == total, f"Layer {lname} len {len(grid)} != {total}"
+        is_float = lid == -7793
+        nonzero = any((abs(v) > 1e-6 if is_float else v != 0) for v in grid)
+        if not nonzero:
+            payload.extend(struct.pack("<I", 0))
+        else:
+            assert lid != -12565, "ground_leveling RLE takes 4-byte RGB0; leave empty unless provided raw"
+            payload.extend(struct.pack("<I", 1))
+            payload.extend(_encode_gp_rle(grid, is_float=is_float))
+    return struct.pack("<iI", GROUND_PAINT_MAGIC, len(payload)) + bytes(payload)
+
+
 def build_hippodrome(props_lower):
     magic, ver, objs, tail = parse_sco(ACAN_HIPPO_SCO)
     out_objs = []
@@ -298,7 +372,8 @@ def build_proving_ground(props_lower):
     ys = [CY - 160.0 + i * 20.0 for i in range(17)]
     ai.add_world_grid(xs, ys, 0.0)
     ai_bytes = ai.pack()
-    tail = struct.pack("<I", len(ai_bytes)) + ai_bytes + b"\x00\x00\x00\x00"
+    gp_bytes = build_ground_paint_section(211, 211)
+    tail = struct.pack("<I", len(ai_bytes)) + ai_bytes + gp_bytes
 
     out_path = OUT_SCO_DIR / "scn_chariot_proving_ground.sco"
     write_sco(out_path, -717, 4, objs, tail)

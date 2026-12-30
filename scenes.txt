@@ -1,5 +1,5 @@
 scenesfile version 1
- 558
+ 560
 scn_random_scene random_scene 1792 none none 0.000000 0.000000 240.000000 240.000000 -0.500000 0x300028000003e8fa0000034e00004b34000059be 
   0 
   0 
@@ -2216,6 +2216,14 @@ scn_enterprise_oil_press enterprise_oil_press 1 oil_press_interior bo_oil_press_
   0 
   0 
  0 
+scn_alex_pella_center alex_pella_center 256 none none 0.000000 0.000000 400.000000 400.000000 -1.500000 0x000000003000000000064190000000000000000000000000 
+  0 
+  0 
+ outer_terrain_plain 
+scn_alex_granicus_field alex_granicus_field 256 none none 0.000000 0.000000 400.000000 400.000000 -0.350000 0x000000003000000000064190000000000000000000000000 
+  0 
+  0 
+ outer_terrain_plain 
 scn_chariot_proving_ground chariot_proving_ground 256 none none 0.000000 0.000000 240.000000 240.000000 -100.000000 0x0000000030000500000691a400003efe00004b34000059be 
   0 
   0 
@@ -2228,7 +2236,7 @@ scn_chariot_mountain_trial chariot_mountain_trial 256 none none 0.000000 0.00000
   0 
   0 
  outer_terrain_steppe 
-scn_0ad_open_air_museum 0ad_open_air_museum 256 none none -20.000000 -20.000000 440.000000 440.000000 -100.000000 0x0000000030000500000691a400003efe00004b34000059be 
+scn_0ad_open_air_museum 0ad_open_air_museum 256 none none -20.000000 -20.000000 1000.000000 1000.000000 -100.000000 0x0000000730000000000fffff000000008000000000000000 
   0 
   0 
  outer_terrain_plain 

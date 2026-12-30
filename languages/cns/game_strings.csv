@@ -2822,3 +2822,9 @@ str_0ad_museum_tp_2|已瞬移至【二区：波斯帝国与空中花园水景区
 str_0ad_museum_tp_3|已瞬移至【三区北翼：托勒密埃及展区】——正前方为托勒密神庙(双面芦竹)、镂空埃及壁画兵营/要塞与亚历山大灯塔奇观。
 str_0ad_museum_tp_6|已瞬移至【三区南翼：雅典、斯巴达与泛希腊城邦区】——正前方为雅典卫城山门、体育馆、斯巴达神庙与残缺屋瓦镂空畜栏。
 str_0ad_museum_tp_4|已瞬移至【四区：战舰干船坞与攻城械区】——正前方为弩炮/投石机阵，后排为五列桨巨舰与三列桨战舰(双面桅杆绳梯索具+水下青铜撞角全展示)。
+str_alex_skirmish_welcome|【格拉尼库斯河样板战】16名马其顿军团 vs 16名波斯军团！按 [I] 可换装，按 [Tab] 退出。
+str_alex_skirmish_victory|【遭遇战胜利】已击溃波斯先锋巡逻队！按 [Tab] 返回。
+str_alex_skirmish_defeat|【遭遇战失利】主将重伤倒地！按 [Tab] 返回。
+str_alex_pella_welcome|【佩拉王都】欢迎游览市政中心、柱廊军械库与海港三列桨战舰，按 [Tab] 返回城防菜单。
+str_chariot_dismount_hint|按 [F] 键下车
+str_chariot_dismounted|已下车

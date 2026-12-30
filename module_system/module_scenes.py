@@ -1295,6 +1295,14 @@ scenes = [
     [],[]),
   ("enterprise_oil_press",sf_indoors,"oil_press_interior", "bo_oil_press_interior", (-40,-40),(40,40),-100,"0",
     [],[]),
+
+# === ALEX VERTICAL SLICE SCENES BEGIN ===
+  ("alex_pella_center", sf_generate, "none", "none", (0,0), (400,400), -1.5,
+   "0x000000003000000000064190000000000000000000000000", [], [], "outer_terrain_plain"),
+  ("alex_granicus_field", sf_generate, "none", "none", (0,0), (400,400), -0.35,
+   "0x000000003000000000064190000000000000000000000000", [], [], "outer_terrain_plain"),
+# === ALEX VERTICAL SLICE SCENES END ===
+
 # === CHARIOT SYSTEM BEGIN ===
   ("chariot_proving_ground", sf_generate, "none", "none", (0,0), (240,240), -100,
    "0x0000000030000500000691a400003efe00004b34000059be", [], [], "outer_terrain_plain"),
@@ -1304,7 +1312,7 @@ scenes = [
    "0x000000012002a0b20004992700006e54000007fe00001fd2", [], [], "outer_terrain_steppe"),
 # === CHARIOT SYSTEM END ===
 # === 0AD MUSEUM BEGIN ===
-  ("0ad_open_air_museum", sf_generate, "none", "none", (-20,-20), (440,440), -100,
-   "0x0000000030000500000691a400003efe00004b34000059be", [], [], "outer_terrain_plain"),
+  ("0ad_open_air_museum", sf_generate, "none", "none", (-20,-20), (1000,1000), -100,
+   "0x0000000730000000000fffff000000008000000000000000", [], [], "outer_terrain_plain"),
 # === 0AD MUSEUM END ===
 ]

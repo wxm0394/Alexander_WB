@@ -3196,6 +3196,15 @@ scene_props = [
 
 
 
+
+
+
+
+
+
+
+
+
 # === CHARIOT SYSTEM BEGIN ===
   ("chariot_biga_red", sokf_destructible|sokf_show_hit_point_bar|sokf_moveable|sokf_dynamic_physics|sokf_missiles_not_attached|spr_use_time(1), "chr_biga_red_nohorse", "bo_basic_chariot_unified_nohorse", [
     (ti_on_scene_prop_init, [
@@ -4636,5 +4645,51 @@ scene_props = [
   ("z0ad_units_ptolemies_lithobolos_med_infantry_b", 0, "units_ptolemies_lithobolos_med_infantry_b", "bo_units_ptolemies_lithobolos_med_infantry_b", []),
   ("z0ad_units_ptolemies_lithobolos_med_infantry_c", 0, "units_ptolemies_lithobolos_med_infantry_c", "bo_units_ptolemies_lithobolos_med_infantry_c", []),
 # === 0AD SA30 PROPS END ===
+
+# === 0AD NATURE SA30 BEGIN ===
+  # 0 A.D. (CC BY-SA 3.0) Mediterranean & Near-East Nature Props
+  ("z0ad_nat_tree_medit_cypress", 0, "nat_flora_trees_mediterranean_cypress", "0", []),
+  ("z0ad_nat_tree_medit_cypress_tall", 0, "nat_flora_trees_mediterranean_cypress_tall", "0", []),
+  ("z0ad_nat_tree_cypress_medit_wild", 0, "nat_flora_trees_cypress_mediterranean_wild", "0", []),
+  ("z0ad_nat_tree_cypress_medit_windswept", 0, "nat_flora_trees_cypress_mediterranean_windswept", "0", []),
+  ("z0ad_nat_tree_olive", 0, "nat_flora_trees_olive", "0", []),
+  ("z0ad_nat_tree_palm_date", 0, "nat_flora_trees_palm_date", "0", []),
+  ("z0ad_nat_tree_palm_date_new", 0, "nat_flora_trees_palm_date_new", "0", []),
+  ("z0ad_nat_tree_palm_date_new_fruit", 0, "nat_flora_trees_palm_date_new_fruit", "0", []),
+  ("z0ad_nat_tree_palm_cretan_date", 0, "nat_flora_trees_palm_cretan_date", "0", []),
+  ("z0ad_nat_tree_palm_cretan_date_tall", 0, "nat_flora_trees_palm_cretan_date_tall", "0", []),
+  ("z0ad_nat_tree_palm_doum", 0, "nat_flora_trees_palm_doum", "0", []),
+  ("z0ad_nat_tree_palm_medit_fan_new", 0, "nat_flora_trees_palm_medit_fan_new", "0", []),
+  ("z0ad_nat_tree_aleppo_pine", 0, "nat_flora_trees_aleppo_pine", "0", []),
+  ("z0ad_nat_tree_pine_maritime", 0, "nat_flora_trees_pine_maritime", "0", []),
+  ("z0ad_nat_tree_pine_maritime_short", 0, "nat_flora_trees_pine_maritime_short", "0", []),
+  ("z0ad_nat_tree_cedar_atlas", 0, "nat_flora_trees_cedar_atlas", "0", []),
+  ("z0ad_nat_tree_fig", 0, "nat_flora_trees_fig", "0", []),
+  ("z0ad_nat_tree_carob", 0, "nat_flora_trees_carob", "0", []),
+  ("z0ad_nat_tree_tamarix", 0, "nat_flora_trees_tamarix", "0", []),
+  ("z0ad_nat_tree_acacia", 0, "nat_flora_trees_acacia", "0", []),
+  ("z0ad_nat_bush_medit_scrub_01", 0, "nat_flora_bushes_medit_scrub_01", "0", []),
+  ("z0ad_nat_bush_medit_scrub_02", 0, "nat_flora_bushes_medit_scrub_02", "0", []),
+  ("z0ad_nat_tree_acacia_bush_small", 0, "nat_flora_trees_acacia_bush_small", "0", []),
+  ("z0ad_nat_tree_lavender_bush_01", 0, "nat_flora_trees_lavender_bush_01", "0", []),
+  ("z0ad_nat_tree_lavender_bush_02", 0, "nat_flora_trees_lavender_bush_02", "0", []),
+  ("z0ad_nat_tree_poppy_bush_01", 0, "nat_flora_trees_poppy_bush_01", "0", []),
+  ("z0ad_nat_tree_grass_1", 0, "nat_flora_trees_grass_1", "0", []),
+  ("z0ad_nat_tree_eyecandy_fern", 0, "nat_flora_trees_eyecandy_fern", "0", []),
+  ("z0ad_nat_rock_gray_rock1", 0, "nat_geology_gray_rock1", "bo_nat_geology_gray_rock1", []),
+  ("z0ad_nat_rock_shoreline_boulder", 0, "nat_geology_shoreline_boulder", "bo_nat_geology_shoreline_boulder", []),
+  ("z0ad_nat_rock_shoreline_large", 0, "nat_geology_shoreline_large", "bo_nat_geology_shoreline_large", []),
+  ("z0ad_nat_rock_stone_desert_boulder", 0, "nat_geology_stone_desert_boulder", "bo_nat_geology_stone_desert_boulder", []),
+  ("z0ad_nat_rock_stone_desert_med", 0, "nat_geology_stone_desert_med", "bo_nat_geology_stone_desert_med", []),
+  ("z0ad_nat_rock_stone_desert_furrowed", 0, "nat_geology_stone_desert_furrowed", "bo_nat_geology_stone_desert_furrowed", []),
+  ("z0ad_nat_rock_stone_desert_furrowed_cliff", 0, "nat_geology_stone_desert_furrowed_cliff", "bo_nat_geology_stone_desert_furrowed_cliff", []),
+  ("z0ad_nat_rock_stone_desert_badlands_furrowed_cliff", 0, "nat_geology_stone_desert_badlands_furrowed_cliff", "bo_nat_geology_stone_desert_badlands_furrowed_cliff", []),
+  ("z0ad_nat_rock_stone_granite_boulder", 0, "nat_geology_stone_granite_boulder", "bo_nat_geology_stone_granite_boulder", []),
+  ("z0ad_nat_rock_stone_granite_greek_boulder", 0, "nat_geology_stone_granite_greek_boulder", "bo_nat_geology_stone_granite_greek_boulder", []),
+  ("z0ad_nat_rock_stone_granite_greek_large", 0, "nat_geology_stone_granite_greek_large", "bo_nat_geology_stone_granite_greek_large", []),
+  ("z0ad_nat_rock_stone_granite_greek_peak", 0, "nat_geology_stone_granite_greek_peak", "bo_nat_geology_stone_granite_greek_peak", []),
+  ("z0ad_nat_rock_stone_medit_greek_furrowed_cliff", 0, "nat_geology_stone_mediterranean_greek_furrowed_cliff", "bo_nat_geology_stone_mediterranean_greek_furrowed_cliff", []),
+  ("z0ad_nat_rock_stone_medit_greek_2_furrowed_cliff", 0, "nat_geology_stone_mediterranean_greek_2_furrowed_cliff", "bo_nat_geology_stone_mediterranean_greek_2_furrowed_cliff", []),
+# === 0AD NATURE SA30 END ===
 
 ]

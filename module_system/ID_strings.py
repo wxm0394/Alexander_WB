@@ -3397,13 +3397,19 @@ str_npc13_1 = 3395
 str_npc14_1 = 3396
 str_npc15_1 = 3397
 str_npc16_1 = 3398
-str_0ad_museum_welcome = 3399
-str_0ad_museum_help = 3400
-str_0ad_museum_tp_0 = 3401
-str_0ad_museum_tp_1 = 3402
-str_0ad_museum_tp_2 = 3403
-str_0ad_museum_tp_3 = 3404
-str_0ad_museum_tp_6 = 3405
-str_0ad_museum_tp_4 = 3406
+str_alex_skirmish_welcome = 3399
+str_alex_skirmish_victory = 3400
+str_alex_skirmish_defeat = 3401
+str_alex_pella_welcome = 3402
+str_0ad_museum_welcome = 3403
+str_0ad_museum_help = 3404
+str_0ad_museum_tp_0 = 3405
+str_0ad_museum_tp_1 = 3406
+str_0ad_museum_tp_2 = 3407
+str_0ad_museum_tp_3 = 3408
+str_0ad_museum_tp_6 = 3409
+str_0ad_museum_tp_4 = 3410
+str_chariot_dismount_hint = 3411
+str_chariot_dismounted = 3412
 
 

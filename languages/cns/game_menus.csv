@@ -543,3 +543,20 @@ mno_z0ad_enter_greece|直达【三区南翼：雅典卫城、斯巴达与希腊�
 mno_z0ad_enter_naval|直达【四区：古地中海战舰干船坞与攻城械区】(五列桨旗舰 + 三列桨双面绳梯索具 + 撞角龙骨 + 弩炮投石机，18项)
 mno_z0ad_back_start|返回开局界面
 mno_z0ad_back_map|返回大地图
+mno_enter_alex_skirmish|[测试] 马其顿 vs. 波斯 格拉尼库斯河 16v16 样板遭遇战
+mno_camp_alex_skirmish|[测试] 马其顿 vs. 波斯 格拉尼库斯河 16v16 样板遭遇战
+menu_alex_pella|你抵达了马其顿王都佩拉。大理石柱廊、方阵兵营与海港内的三列桨战舰尽在眼前。当前持有第纳尔：{reg1}，队伍空余编制：{reg2}。
+mno_pella_walk|漫步佩拉城镇街道 (实景验收建筑/海港/战舰/植被)
+mno_pella_recruit_levy|招募 3 名马其顿征召轻步兵 (30 第纳尔)
+mno_pella_recruit_phalangite|招募 2 名马其顿萨里沙方阵兵 (80 第纳尔)
+mno_pella_armory_trade|造访佩拉皇家军械库 (购买 30 件马其顿/波斯新装备)
+mno_pella_armory_chest|打开佩拉皇家战备箱 (免费取用试穿)
+mno_pella_leave|离开佩拉
+menu_alex_edessa|你来到了佩拉东侧大道旁的埃德萨村庄。
+mno_edessa_recruit_levy|招募 4 名马其顿征召轻步兵 (25 第纳尔)
+mno_edessa_rest|在村中休整补给 (4 小时)
+mno_edessa_leave|离开埃德萨村
+menu_alex_persian_camp|你抵近侦察了走廊东端的波斯前哨营地，波斯不死军与重骑兵正据守河谷高地。
+mno_persian_camp_attack|进攻波斯前哨营地 (进入格拉尼库斯河野战图)
+mno_persian_camp_reinforce|[测试] 重整波斯前哨守军 (16 人)
+mno_persian_camp_leave|暂且撤离

@@ -32,7 +32,14 @@ OUT_SCO_DIR = MOD_DIR / "SceneObj"
 ID_PROPS_PATH = MOD_DIR / "module_system" / "ID_scene_props.py"
 
 sys.path.insert(0, str(TOOLS_DIR))
-from inject_chariot_test_scenes import AIMeshBuilder, load_id_map, make_ep, make_prop, write_sco  # noqa: E402
+from inject_chariot_test_scenes import (  # noqa: E402
+    AIMeshBuilder,
+    build_ground_paint_section,
+    load_id_map,
+    make_ep,
+    make_prop,
+    write_sco,
+)
 
 GROUPS = (
     "0ad_macedon_sa30",
@@ -118,13 +125,13 @@ def load_group_bboxes() -> dict[str, dict[str, tuple]]:
 
 def compute_z_place(mesh_name: str, zmin: float) -> float:
     """
-    Ground-snap elevation:
-      - Ships/boats: raise full keel & bronze ram cleanly above drydock grass (-zmin + 0.08m)
-      - Elevated sub-structures with zmin > 0.01 (e.g. Spartan temple, Persian ice house): snap -zmin
-      - Standard buildings with underground foundation skirts (zmin <= 0): doorstep sits at Z = 0.0
+    Ground-snap elevation on the zero-hill Z=0.000m flat plain:
+      - Ships/boats (already Z-calibrated to zmin == 0.0 in BRF): lift +0.05m so keel never Z-fights ground
+      - Elevated sub-structures with residual zmin > 0.01: snap -zmin
+      - Standard buildings (doorstep calibrated at Z = 0.0 in BRF, underground skirt < 0): place at Z = 0.0
     """
     if any(k in mesh_name for k in SHIP_KEYWORDS):
-        return max(0.0, -zmin + 0.08)
+        return max(0.05, -zmin + 0.05)
     if zmin > 0.01:
         return -zmin
     return 0.0
@@ -242,10 +249,11 @@ def main():
     _, props_lower = load_id_map(ID_PROPS_PATH)
     grp_bboxes = load_group_bboxes()
 
-    CX, CY = 210.0, 210.0
+    # 1023m x 1023m zero-hill flat plain centered at (500, 500)
+    CX, CY = 500.0, 500.0
     all_placements: list[dict] = []
 
-    # 1. Zone 1 (NW Quadrant): Macedon Royal Quarter (10 props, East->West from Central Ave X=192..36, Y=230..north)
+    # 1. Zone 1 (NW Quadrant): Macedon Royal Quarter (10 props, East->West from Central Ave X=468..45, Y=532..north)
     macedon_order = priority_sort(
         list(grp_bboxes["0ad_macedon_sa30"].keys()),
         [
@@ -263,17 +271,17 @@ def main():
     z1 = layout_zone_rows(
         macedon_order,
         grp_bboxes["0ad_macedon_sa30"],
-        x_start=192.0,
-        x_end=34.0,
-        y_front=230.0,
+        x_start=468.0,
+        x_end=45.0,
+        y_front=532.0,
         y_dir=+1,
         yaw_deg=180.0,
-        gap_x=6.0,
-        street_y=10.0,
+        gap_x=12.0,
+        street_y=20.0,
     )
     all_placements.extend(z1)
 
-    # 2. Zone 2 (NE Quadrant): Persia & Hanging Gardens Foliage/Water Quarter (36 props, West->East X=228..388, Y=230..north)
+    # 2. Zone 2 (NE Quadrant): Persia & Hanging Gardens Foliage/Water Quarter (36 props, West->East X=532..955, Y=532..north)
     persia_order = priority_sort(
         list(grp_bboxes["0ad_persia_sa30"].keys()),
         [
@@ -296,17 +304,17 @@ def main():
     z2 = layout_zone_rows(
         persia_order,
         grp_bboxes["0ad_persia_sa30"],
-        x_start=228.0,
-        x_end=388.0,
-        y_front=230.0,
+        x_start=532.0,
+        x_end=955.0,
+        y_front=532.0,
         y_dir=+1,
         yaw_deg=180.0,
-        gap_x=5.5,
-        street_y=9.5,
+        gap_x=10.0,
+        street_y=18.0,
     )
     all_placements.extend(z2)
 
-    # 3. Zone 3 (SW + South-Central Megazone): Ptolemaic Egypt + Athens/Sparta/Hellenes (111 props, X=28..286, Y=190..south)
+    # 3. Zone 3 (SW + South-Central Megazone): Ptolemaic Egypt + Athens/Sparta/Hellenes (111 props, X=45..710, Y=468..south)
     ptol_greek_keys = list(grp_bboxes["0ad_ptolemy_greek_sa30"].keys())
     ptol_only = [k for k in ptol_greek_keys if "ptolemies" in k]
     greek_only = [k for k in ptol_greek_keys if "ptolemies" not in k]
@@ -346,17 +354,17 @@ def main():
     z3 = layout_zone_rows(
         ptol_sorted + greek_sorted,
         grp_bboxes["0ad_ptolemy_greek_sa30"],
-        x_start=28.0,
-        x_end=286.0,
-        y_front=190.0,
+        x_start=45.0,
+        x_end=710.0,
+        y_front=468.0,
         y_dir=-1,
         yaw_deg=0.0,
-        gap_x=4.5,
-        street_y=8.5,
+        gap_x=9.0,
+        street_y=16.0,
     )
     all_placements.extend(z3)
 
-    # 4. Zone 4 (SE Drydock & Siege Quadrant): 18 ships & siege engines (X=298..392, Y=190..south)
+    # 4. Zone 4 (SE Drydock & Siege Quadrant): 18 full-scale ships & siege engines (X=746..958, Y=468..south)
     ships_siege_order = priority_sort(
         list(grp_bboxes["0ad_ships_siege_sa30"].keys()),
         [
@@ -376,13 +384,13 @@ def main():
     z4 = layout_zone_rows(
         ships_siege_order,
         grp_bboxes["0ad_ships_siege_sa30"],
-        x_start=298.0,
-        x_end=392.0,
-        y_front=190.0,
+        x_start=746.0,
+        x_end=958.0,
+        y_front=468.0,
         y_dir=-1,
         yaw_deg=0.0,
-        gap_x=5.0,
-        street_y=9.0,
+        gap_x=11.0,
+        street_y=18.0,
     )
     all_placements.extend(z4)
 
@@ -393,11 +401,11 @@ def main():
 
     for i in range(len(all_placements)):
         ax0, ax1, ay0, ay1 = all_placements[i]["aabb"]
-        assert 10.0 <= ax0 and ax1 <= 410.0 and 10.0 <= ay0 and ay1 <= 410.0, (
+        assert 25.0 <= ax0 and ax1 <= 995.0 and 25.0 <= ay0 and ay1 <= 995.0, (
             f"Prop {all_placements[i]['mesh']} out of flat map bounds: {all_placements[i]['aabb']}"
         )
         for j in range(i + 1, len(all_placements)):
-            assert not check_aabb_overlap(all_placements[i]["aabb"], all_placements[j]["aabb"], min_gap=2.0), (
+            assert not check_aabb_overlap(all_placements[i]["aabb"], all_placements[j]["aabb"], min_gap=3.5), (
                 f"AABB overlap between {all_placements[i]['mesh']} and {all_placements[j]['mesh']}"
             )
 
@@ -413,67 +421,68 @@ def main():
     ath_propyl = by_mesh["structures_athenians_propylaea"]
 
     # Central Hub landmark statue & avenue fire braziers
-    objs.append(make_prop(props_lower, "spr_statue_postament", CX, CY, -0.10, yaw_deg=180.0, sx=1.6, sy=1.6, sz=1.6))
-    objs.append(make_prop(props_lower, "spr_athenastatue01", CX, CY, 2.65, yaw_deg=180.0, sx=1.1, sy=1.1, sz=1.1))
-    for offset in (-120.0, -80.0, -40.0, 40.0, 80.0, 120.0):
-        # East-West Triumphal Avenue fire urns (Y = 200 and Y = 220)
-        for by_u in (224.0, 196.0):
-            if point_clear_of_all(CX + offset, by_u, all_placements, margin=2.0):
+    objs.append(make_prop(props_lower, "spr_statue_postament", CX, CY, -0.10, yaw_deg=180.0, sx=1.8, sy=1.8, sz=1.8))
+    objs.append(make_prop(props_lower, "spr_athenastatue01", CX, CY, 3.00, yaw_deg=180.0, sx=1.2, sy=1.2, sz=1.2))
+    for offset in (-240.0, -160.0, -80.0, 80.0, 160.0, 240.0):
+        # East-West Triumphal Avenue fire urns (Y = 480 and Y = 520)
+        for by_u in (520.0, 480.0):
+            if point_clear_of_all(CX + offset, by_u, all_placements, margin=3.0):
                 objs.append(make_prop(props_lower, "spr_urn02", CX + offset, by_u, 0.0, yaw_deg=0.0))
                 objs.append(make_prop(props_lower, "spr_fire_big", CX + offset, by_u, 1.65, yaw_deg=0.0))
 
     # Entry Points:
     # EP 0: Central Hub facing North toward Athena statue & Zone 1/2 avenues
     ep_specs = [
-        (0, CX, CY - 12.0, 0.14, 0.0),
+        (0, CX, CY - 16.0, 0.14, 0.0),
         # EP 1: Zone 1 Macedon (in avenue south of Macedon Wonder, facing North 0 deg)
-        (1, mac_wonder["px"], mac_wonder["aabb"][2] - 7.0, 0.14, 0.0),
+        (1, mac_wonder["px"], mac_wonder["aabb"][2] - 11.0, 0.14, 0.0),
         # EP 2: Zone 2 Persia & Hanging Gardens (in avenue south of Hanging Gardens, facing North 0 deg)
-        (2, per_garden["px"] + 4.0, per_garden["aabb"][2] - 7.0, 0.14, 0.0),
+        (2, per_garden["px"], per_garden["aabb"][2] - 12.0, 0.14, 0.0),
         # EP 3: Zone 3A Ptolemaic Egypt (in avenue north of Ptolemaic Temple & Barracks murals, facing South 180 deg)
-        (3, pto_temple["px"] + 8.0, pto_temple["aabb"][3] + 7.0, 0.14, 180.0),
-        # EP 6: Zone 3B Athens/Sparta/Greece (in street directly north of Athenian Propylaea, facing South 180 deg)
-        (6, ath_propyl["px"], ath_propyl["aabb"][3] + 4.2, 0.14, 180.0),
-        # EP 4: Zone 4 Naval Drydock & Siege Arsenal (in avenue north of siege & warships, facing South 180 deg)
-        (4, 326.0, 198.0, 0.14, 180.0),
+        (3, pto_temple["px"], pto_temple["aabb"][3] + 11.0, 0.14, 180.0),
+        # EP 6: Zone 3B Athens/Sparta/Greece (in 16m-wide street directly north of Athenian Propylaea, facing South 180 deg)
+        (6, ath_propyl["px"], ath_propyl["aabb"][3] + 8.0, 0.14, 180.0),
+        # EP 4: Zone 4 Naval Drydock & Siege Arsenal (in avenue north of siege & 50m warships, facing South 180 deg)
+        (4, 780.0, 482.0, 0.14, 180.0),
         # EP 10..13: Central Hub tour vehicles (Golden Quadriga, Persian Scythed Biga, 2 fast horses)
-        (10, CX - 9.0, CY - 8.0, 0.14, 0.0),
-        (11, CX + 9.0, CY - 8.0, 0.14, 0.0),
-        (12, CX - 5.0, CY - 12.0, 0.14, 0.0),
-        (13, CX + 5.0, CY - 12.0, 0.14, 0.0),
+        (10, CX - 11.0, CY - 10.0, 0.14, 0.0),
+        (11, CX + 11.0, CY - 10.0, 0.14, 0.0),
+        (12, CX - 6.0, CY - 16.0, 0.14, 0.0),
+        (13, CX + 6.0, CY - 16.0, 0.14, 0.0),
     ]
 
-    # EP 32..43: 12 strolling walkers along the Central Cross-Avenues (X=210 or Y=210, 100% clear)
+    # EP 32..43: 12 strolling walkers along the Central Cross-Avenues & Harbor Boulevard (100% clear)
     walker_coords = [
-        (150.0, 210.0, 90.0),
-        (110.0, 210.0, -90.0),
-        (70.0, 210.0, 90.0),
-        (250.0, 210.0, -90.0),
-        (295.0, 210.0, 90.0),
-        (340.0, 210.0, -90.0),
-        (210.0, 245.0, 0.0),
-        (210.0, 285.0, 180.0),
-        (210.0, 325.0, 0.0),
-        (292.0, 165.0, 180.0),
-        (292.0, 120.0, 0.0),
-        (292.0, 75.0, 180.0),
+        (420.0, 500.0, 90.0),
+        (330.0, 500.0, -90.0),
+        (240.0, 500.0, 90.0),
+        (580.0, 500.0, -90.0),
+        (670.0, 500.0, 90.0),
+        (760.0, 500.0, -90.0),
+        (500.0, 560.0, 0.0),
+        (500.0, 640.0, 180.0),
+        (500.0, 720.0, 0.0),
+        (728.0, 430.0, 180.0),
+        (728.0, 340.0, 0.0),
+        (728.0, 250.0, 180.0),
     ]
     for idx, (wx, wy, wyaw) in enumerate(walker_coords):
         ep_specs.append((32 + idx, wx, wy, 0.14, wyaw))
 
     for ep_no, ex, ey, ez, eyaw in ep_specs:
-        assert point_clear_of_all(ex, ey, all_placements, margin=2.5), (
+        assert point_clear_of_all(ex, ey, all_placements, margin=3.0), (
             f"EP {ep_no} at ({ex:.1f}, {ey:.1f}) is too close to a building AABB!"
         )
         objs.append(make_ep(ep_no, ex, ey, ez, yaw_deg=eyaw))
 
-    # Build connected 20x20 flat AIMesh grid spanning [10..410] x [10..410] (Z=0.0)
+    # Build connected 36x36 flat AIMesh grid spanning [40..940] x [40..940] (step 25m, Z=0.0)
     ai = AIMeshBuilder()
-    xs = [10.0 + i * 20.0 for i in range(21)]
-    ys = [10.0 + i * 20.0 for i in range(21)]
+    xs = [40.0 + i * 25.0 for i in range(37)]
+    ys = [40.0 + i * 25.0 for i in range(37)]
     ai.add_world_grid(xs, ys, 0.0)
     ai_bytes = ai.pack()
-    tail = struct.pack("<I", len(ai_bytes)) + ai_bytes + b"\x00\x00\x00\x00"
+    gp_bytes = build_ground_paint_section(205, 205)
+    tail = struct.pack("<I", len(ai_bytes)) + ai_bytes + gp_bytes
 
     out_path = OUT_SCO_DIR / "scn_0ad_open_air_museum.sco"
     write_sco(out_path, -717, 4, objs, tail)
